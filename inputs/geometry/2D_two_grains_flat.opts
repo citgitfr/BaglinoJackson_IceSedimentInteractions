@@ -7,7 +7,7 @@
 # No -geom_file: -ic_type multi_grains does not require a custom igakit mesh
 # when there are no sediment/top bumps (SedimentBumpField()/TopBumpField()
 # both return 0 with no -sed_grain_*/-top_grain_* given, reproducing a flat
-# rectangle exactly). src/permafrost2.c builds a plain uniform Cartesian
+# rectangle exactly). src/<project>_main.c builds a plain uniform Cartesian
 # patch directly from -Nx/-Ny/-p/-C/-Lx/-Ly in that case.
 #
 # Same domain (Lx=1.0e-4, Ly=4.0e-5), mesh resolution (304x122, P=2/C1), and

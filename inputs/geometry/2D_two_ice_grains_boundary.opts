@@ -17,13 +17,13 @@
 #   Ny = ceil(Ly*sqrt(2)/eps) = 149
 #
 # Kinetic parameters mob_sub and alph_sub are NOT set here — they are
-# derived in permafrost2.c from M&F SI Eq. 9 using d0_sub0 and beta_sub0:
+# derived in src/<project>_main.c from M&F SI Eq. 9 using d0_sub0 and beta_sub0:
 #   mob_sub  = d0_sub0 / (3 * eps * beta_sub0)   [rho_ratio cancels exactly]
 #   alph_sub = a1^2 / (eps * beta_sub0 * rho_rhovs * d0_sub0)
 # Do NOT pass -mob_sub or -alph_sub in opts files; overriding either breaks
 # the K&P consistency ratio alph_sub/mob_sub = 3*lambda/eps.
 #
-# Defaults in permafrost2.c (M&F-consistent):
+# Defaults in src/<project>_main.c (M&F-consistent):
 #   d0_sub0  = 1e-7 m   (M&F inflated capillary length; physical ~9.6e-10)
 #   beta_sub0 = 9.9e5 s/m  (K&P beta0 = Hertz-Knudsen / (rho_vs/rho_ice)
 #                            at alpha_c=2e-3, T=-5°C; M&F range: 2e4-2e6)

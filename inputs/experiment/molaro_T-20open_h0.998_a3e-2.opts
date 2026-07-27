@@ -13,7 +13,7 @@
 # experiment, where the chamber holds the sample at -20 C and supplies the
 # latent heat. -flag_BC_Tfix 1 makes the outer boundaries that heat
 # reservoir (the axisym axis face is excluded for both BCs in
-# permafrost2.c).
+# src/<project>_main.c).
 #
 # Note the new rate-limiting physics this admits: sustained sublimation
 # requires heat conducted from the walls through low-conductivity air to

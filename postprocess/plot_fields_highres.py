@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-plot_permafrost_highres.py — Convert PetIGA sol_*.dat output to VTK XML
-structured-grid (.vts) files like plotpermafrost.py, but evaluate the TRUE
+plot_fields_highres.py — Convert PetIGA sol_*.dat output to VTK XML
+structured-grid (.vts) files like plot_fields.py, but evaluate the TRUE
 NURBS solution field at a dense set of points per element instead of writing
 the raw control points.
 
-Why: plotpermafrost.py writes nrb.points (the control net) directly as VTK
+Why: plot_fields.py writes nrb.points (the control net) directly as VTK
 nodes, one-to-one with the solution DOFs. ParaView then draws straight lines
 between those nodes. But the actual IGA solution is a smooth degree-(P,P),
 C^{P-1} field *within* each element -- control points are not interpolation
@@ -26,9 +26,9 @@ push higher only if you still see faceting.
 
 Usage
 -----
-  python plot_permafrost_highres.py                 # run from the output directory
-  python plot_permafrost_highres.py --dir /path/to/run --n-per-elem 4
-  python plot_permafrost_highres.py --dir /path/to/run --force
+  python plot_fields_highres.py                 # run from the output directory
+  python plot_fields_highres.py --dir /path/to/run --n-per-elem 4
+  python plot_fields_highres.py --dir /path/to/run --force
 """
 
 import argparse
@@ -38,7 +38,7 @@ import os
 import numpy as np
 from igakit.io import PetIGA
 
-from plotpermafrost import (
+from plot_fields import (
     _b64_block,
     _vtk_scalar,
     _load_time_map,
@@ -63,7 +63,7 @@ def _dense_uv(nrb, n_per_elem: int):
 
 
 def _vtk_coords_dense(C: np.ndarray) -> np.ndarray:
-    """Same x-fastest VTK point reordering as plotpermafrost.py's
+    """Same x-fastest VTK point reordering as plot_fields.py's
     _vtk_coords(), but operating on a precomputed dense coordinate array
     (shape (nu, nv[, nw], sdim)) instead of nrb.points."""
     grid_shape = C.shape[:-1]
@@ -191,7 +191,7 @@ def convert(run_dir: str = ".", iga_file: str = "igasol.dat",
         print(f"  Written: {outfile}")
 
     if pvd_entries:
-        pvd_path = os.path.join(run_dir, "permafrost_highres.pvd")
+        pvd_path = os.path.join(run_dir, "pf_highres.pvd")
         _write_pvd(pvd_path, pvd_entries)
 
 

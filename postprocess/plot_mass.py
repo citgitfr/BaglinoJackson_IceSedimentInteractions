@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-plot_mass.py  —  Plot phase mass vs. time for a permafrost simulation.
+plot_mass.py  —  Plot phase mass vs. time for a phase-field simulation.
 
 Reads sol_*.dat solution snapshots and computes the integrated mass of each
 phase over the simulation domain at every output step:
@@ -15,7 +15,7 @@ Unit notes
   2D run: masses are *per unit depth*                 [kg/m]
   3D run: masses are in kg
 
-Physical constant (rho_ice) must match src/permafrost2.c.
+Physical constant (rho_ice) must match src/<project>_main.c.
 
 Usage
 -----
@@ -48,7 +48,7 @@ except ImportError:
     )
 
 # ---------------------------------------------------------------------------
-# Physical constants — must match src/permafrost2.c
+# Physical constants — must match src/<project>_main.c
 # ---------------------------------------------------------------------------
 RHO_ICE = 919.0    # kg/m³  — density of ice
 

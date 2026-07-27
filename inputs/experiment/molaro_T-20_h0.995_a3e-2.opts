@@ -9,7 +9,7 @@
 # Changes vs molaro_T-20_h1.00_a3e-2.opts:
 #   -flag_BC_rhovfix 1 : Dirichlet vapor rho_v = humidity*rho_vs(T0) on the
 #      OUTER boundaries (the axisym y=0 axis face is excluded in
-#      permafrost2.c — it is interior space of the 3D problem). The domain
+#      src/<project>_main.c — it is interior space of the 3D problem). The domain
 #      boundary becomes the chamber reservoir.
 #   -humidity 0.995    : slight undersaturation, DERIVED from the measured
 #      shrinkage: lg-grain radius loss 4.05 um / 78 min -> v = 8.65e-10 m/s;

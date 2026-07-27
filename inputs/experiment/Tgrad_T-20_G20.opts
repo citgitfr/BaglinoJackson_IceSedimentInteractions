@@ -10,7 +10,7 @@
 # wall (x=Lx) coldest. flag_BC_Tfix then pins T only on the left/right walls
 # (perpendicular to the gradient) and leaves the top/bottom walls insulating,
 # so the horizontal gradient survives at y=0 where the grains sit
-# (permafrost2.c temperature-BC block).
+# (src/<project>_main.c temperature-BC block).
 #
 # DRIVING dT
 # ----------

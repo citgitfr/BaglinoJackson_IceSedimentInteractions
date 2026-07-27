@@ -28,7 +28,7 @@ BOUNDS ON ε (K&P eqs. 42–46, equivalent to M&F SI Cond. 1–3)
 
 D_heat is set by --Dchannel. Default "mean" uses D*_ia = ½(κᵢ/Cᵢ + κₐ/Cₐ),
 the diffusivity τ_sub is compensated against here and the one the solver
-assembles (permafrost2.c:558 diff_sub). "ice" uses κᵢ/Cᵢ — ~6x tighter on ε,
+assembles (src/<project>_main.c:558 diff_sub). "ice" uses κᵢ/Cᵢ — ~6x tighter on ε,
 the conservative single-sided reading of K&P Eq. 43a.
   [B-KINETIC]    W ≪  d₀ / (β₀ · vₙ)               Eq. (45)
   [B-CURV]       W ≪  R_ave                         geometric (near Eq. 44)
@@ -232,7 +232,7 @@ def D_heat_of(thermal_channel: str = "mean") -> float:
     D_i = _K_I / _C_I
     D_a = _K_A / _C_A
     if thermal_channel == "mean":
-        return 0.5 * (D_i + D_a)          # D*_ia; matches permafrost2.c:558
+        return 0.5 * (D_i + D_a)          # D*_ia; matches src/<project>_main.c:558
     if thermal_channel == "ice":
         return D_i                        # conservative single-sided K&P 43a
     raise ValueError(f"thermal_channel must be 'mean' or 'ice', got "
@@ -281,7 +281,7 @@ def derived_pf_params(eps: float, T0_C: float, d0: float, beta_hk: float,
     thermal_channel selects the diffusivity used for the heat-channel Eq.(43)
     bound and thin-interface correction check:
       "mean" (default) — D*_ia, matching the diffusivity τ_sub actually
-          compensates with here, and the one permafrost2.c:558 assembles
+          compensates with here, and the one src/<project>_main.c:558 assembles
           (diff_sub = 0.5*(D_air + D_ice)).
       "ice" — κᵢ/Cᵢ, the conservative single-sided choice. ~6x more
           restrictive on ε; fall back to it if the mean-channel runs show
@@ -358,7 +358,7 @@ def compute_eps(
     # K&P Eq. 43 bounds: W ≪ D · β' (uses the SCALED coefficient β' = β_HK)
     # The heat channel uses D*_ia by default — the same diffusivity τ_sub
     # compensates with (derived_pf_params) and the one the solver assembles
-    # (permafrost2.c:558). --Dchannel ice restores the conservative κᵢ/Cᵢ.
+    # (src/<project>_main.c:558). --Dchannel ice restores the conservative κᵢ/Cᵢ.
     D_heat     = D_heat_of(thermal_channel)
     b_heat     = D_heat * beta_hk
     b_vapor    = Dv     * beta_hk
@@ -694,7 +694,7 @@ def _cli():
     ap.add_argument("--Dchannel", choices=("mean", "ice"), default="mean",
                     help="Diffusivity for the Eq.(43) heat bound and its "
                          "thin-interface check. 'mean' (default) = D*_ia, "
-                         "consistent with tau_sub and permafrost2.c:558. "
+                         "consistent with tau_sub and src/<project>_main.c:558. "
                          "'ice' = kappa_i/C_i, ~6x more restrictive on eps.")
     ap.add_argument("--xiv",    type=float, default=None,
                     help="Time-scaling factor ξᵥ (optional; triggers K&P Eq. 48 check)")

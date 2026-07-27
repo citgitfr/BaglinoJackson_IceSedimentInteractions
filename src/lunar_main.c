@@ -180,7 +180,7 @@ int main(int argc, char *argv[]) {
     char      ic_type[64]                 = "two_ice_grains_boundary"; /* IC geometry selector */
     PetscBool flg = PETSC_FALSE;
 
-    PetscOptionsBegin(PETSC_COMM_WORLD, "", "Permafrost options", "IGA");
+    PetscOptionsBegin(PETSC_COMM_WORLD, "", "Phase-field options", "IGA");
     /* --- Geometry & discretization --------------------------------------- */
 
     ierr = PetscOptionsInt("-dof", "Degrees of freedom per node", "", dof, &dof, NULL); CHKERRQ(ierr);
@@ -459,8 +459,8 @@ int main(int argc, char *argv[]) {
     /* --- Output control -------------------------------------------------- */
     ierr = PetscOptionsInt("-outp", "Output control flag", "", user.outp, &user.outp, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsReal("-t_interv", "Output interval", "", user.t_interv, &user.t_interv, NULL); CHKERRQ(ierr);
-    ierr = PetscOptionsBool("-Permafrost_output", "Enable output files", "", output, &output, NULL); CHKERRQ(ierr);
-    ierr = PetscOptionsBool("-Permafrost_monitor", "Monitor the solution", "", monitor, &monitor, NULL); CHKERRQ(ierr);
+    ierr = PetscOptionsBool("-pf_output", "Enable output files", "", output, &output, NULL); CHKERRQ(ierr);
+    ierr = PetscOptionsBool("-pf_monitor", "Monitor the solution", "", monitor, &monitor, NULL); CHKERRQ(ierr);
     ierr = PetscOptionsString("-output_path", "Output file path", "", user.output_path, user.output_path, sizeof(user.output_path), NULL); CHKERRQ(ierr);
 
     /* --- Adaptive time stepping ----------------------------------------- */
@@ -481,7 +481,7 @@ int main(int argc, char *argv[]) {
              "", geom_file, geom_file, sizeof(geom_file), NULL); CHKERRQ(ierr);
     ierr = PetscOptionsString("-ic_type",
              "Initial condition geometry (two_ice_grains_boundary|ice_slab|single_ice|multi_grains)",
-             "permafrost2.c", ic_type, ic_type, sizeof(ic_type),
+             "src/<project>_main.c", ic_type, ic_type, sizeof(ic_type),
              NULL); CHKERRQ(ierr);
 
     /* --- Capillarly neck parameters ------------------------------------- */
@@ -977,7 +977,7 @@ int main(int argc, char *argv[]) {
      * ======================================================================== */
     PetscPrintf(PETSC_COMM_WORLD,
         "\n================================================================================\n"
-        " PERMAFROST SIMULATION PARAMETERS\n"
+        " PHASE-FIELD SIMULATION PARAMETERS\n"
         "================================================================================\n");
 
     /* --- Mesh & discretization -------------------------------------------- */

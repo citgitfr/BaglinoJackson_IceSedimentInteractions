@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-plotpermafrost.py  —  Convert PetIGA sol_*.dat output to XML VTK structured-grid
+plot_fields.py  —  Convert PetIGA sol_*.dat output to XML VTK structured-grid
 files (.vts) and write a ParaView Data (.pvd) collection so that ParaView
 understands the simulation time at each snapshot.
 
@@ -25,7 +25,7 @@ actual field; use ParaView's colormap range controls if you want a
 visually clean display.
 
 VTK files are written to ./vtkOut/ with extension .vts.  Existing files are
-skipped unless --force is given.  After conversion, permafrost.pvd is written
+skipped unless --force is given.  After conversion, pf.pvd is written
 next to vtkOut/ so that opening it in ParaView gives a time-aware dataset.
 
 Time values are read from outp.txt (the monitor table).  If outp.txt is absent,
@@ -33,9 +33,9 @@ the PVD file uses the step index as a proxy for time.
 
 Usage
 -----
-  python plotpermafrost.py                 # run from the output directory
-  python plotpermafrost.py --dir /path/to/run
-  python plotpermafrost.py --dir /path/to/run --force
+  python plot_fields.py                 # run from the output directory
+  python plot_fields.py --dir /path/to/run
+  python plot_fields.py --dir /path/to/run --force
 """
 
 import argparse
@@ -284,7 +284,7 @@ def convert(run_dir: str = ".", iga_file: str = "igasol.dat",
         print(f"  Written: {outfile}")
 
     if pvd_entries:
-        pvd_path = os.path.join(run_dir, "permafrost.pvd")
+        pvd_path = os.path.join(run_dir, "pf.pvd")
         _write_pvd(pvd_path, pvd_entries)
 
 

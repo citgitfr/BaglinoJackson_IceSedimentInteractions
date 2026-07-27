@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-plot1D_profiles.py  —  Visualize 1D permafrost simulation field profiles.
+plot1D_profiles.py  —  Visualize 1D phase-field simulation field profiles.
 
 Reads sol_*.dat files from a PetIGA 1D run and produces:
 
@@ -495,7 +495,7 @@ def plot_thermal_overlay(run_dir: str, save_path: str = None,
     ax_T.tick_params(axis="x", labelsize=10)
 
     run_label = os.path.basename(run_dir.rstrip("/")) or run_dir
-    ax_T.set_title(f"1D Permafrost — thermal fields (all snapshots)\n({run_label})",
+    ax_T.set_title(f"1D Phase-field — thermal fields (all snapshots)\n({run_label})",
                    fontsize=13)
     ax_T.grid(True, alpha=0.3)
 
@@ -607,7 +607,7 @@ def plot_derived(run_dir: str, save_path: str = None,
     axes[2].set_xlabel(xlabel, fontsize=12)
 
     run_label = os.path.basename(run_dir.rstrip("/")) or run_dir
-    axes[0].set_title(f"1D Permafrost — derived quantities\n({run_label})", fontsize=13)
+    axes[0].set_title(f"1D Phase-field — derived quantities\n({run_label})", fontsize=13)
 
     for ax in axes:
         ax.grid(True, alpha=0.3)
@@ -629,7 +629,7 @@ def plot_derived(run_dir: str, save_path: str = None,
 
 def parse_args():
     p = argparse.ArgumentParser(
-        description="Plot 1D permafrost field profiles.",
+        description="Plot 1D phase-field field profiles.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=__doc__,
     )

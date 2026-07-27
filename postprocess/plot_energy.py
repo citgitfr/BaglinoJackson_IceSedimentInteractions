@@ -12,7 +12,7 @@ that the phase-field dynamics minimise:
 
 with k ∈ {ice, sed, air}, φ_a = 1 − φ_i − φ_s.  The η_k combination energies
 and Λ, ε are read from the staged .opts files (falling back to the
-src/permafrost2.c defaults).
+src/<project>_main.c defaults).
 
 Why this is useful as a diagnostic
 ----------------------------------
@@ -50,7 +50,7 @@ except ImportError:
     sys.exit("ERROR: igakit is not installed.  Install with:  pip install igakit")
 
 # ---------------------------------------------------------------------------
-# Defaults — must match src/permafrost2.c (overridden by .opts when present)
+# Defaults — must match src/<project>_main.c (overridden by .opts when present)
 # ---------------------------------------------------------------------------
 GAMMA_IV = 0.109    # ice–vapor      surface energy [J/m²]
 GAMMA_IM = 0.057    # ice–sediment   surface energy [J/m²]

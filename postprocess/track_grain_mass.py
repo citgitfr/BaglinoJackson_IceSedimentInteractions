@@ -31,7 +31,7 @@ import numpy as np
 from igakit.io import PetIGA
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from plot_permafrost_highres import _dense_uv
+from plot_fields_highres import _dense_uv
 
 
 def main():

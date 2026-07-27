@@ -34,7 +34,7 @@ fi
 
 echo ""
 echo "========================================================================="
-echo "  Permafrost post-processing"
+echo "  Phase-field post-processing"
 echo "  Run folder : $RUN_DIR"
 echo "========================================================================="
 
@@ -70,7 +70,7 @@ if [[ "$dim" != "1" ]]; then
         echo "--- VTK conversion ---"
         mkdir -p "$RUN_DIR/vtkOut"
         set +e
-        "$PYTHON" "$POSTPROCESS_DIR/plotpermafrost.py" --dir "$RUN_DIR" \
+        "$PYTHON" "$POSTPROCESS_DIR/plot_fields.py" --dir "$RUN_DIR" \
             2>&1 | sed 's/^/  /'
         (( overall_exit += $? )) || true
         set -e

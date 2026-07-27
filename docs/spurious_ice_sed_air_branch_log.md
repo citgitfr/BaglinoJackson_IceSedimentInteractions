@@ -279,7 +279,7 @@ subdirectory with one figure per phase (`total.png`, `ice.png`,
 `sediment.png`, `vapor.png`) so subtle drifts visible at the dominant-phase
 scale on the combined plot don't get crushed.
 
-Downstream parsers (`plot_timestep.py`, `plotpermafrost.py`,
+Downstream parsers (`plot_timestep.py`, `plot_fields.py`,
 `tune_sed_freeze.py`) updated to handle the new 11-field monitor row.
 
 ---
@@ -359,7 +359,7 @@ list, captures per-test output in a shared parent directory, and emits a
 summary.
 
 **What happened.** `scripts/Studio/run_batch_tests.sh` does exactly that.
-Iterated several times to: (a) call `plotpermafrost.py` directly instead
+Iterated several times to: (a) call `plot_fields.py` directly instead
 of via a wrapper that required staged `postprocess/` (`1b2ec9a`); (b)
 flag suspicious successes where `t_final < 60 s` as `OK?` instead of
 plain `OK` (`5255bd7`); (c) adopt the new three-file composition format
@@ -369,7 +369,7 @@ plain `OK` (`5255bd7`); (c) adopt the new three-file composition format
 
 ## 21 — Removed `np.clip()` on `AirPhase` in `.vts` output   (`dcb75c2`)
 
-**Why.** `plotpermafrost.py` had been clipping `AirPhase = 1 − ice − sed`
+**Why.** `plot_fields.py` had been clipping `AirPhase = 1 − ice − sed`
 to `[0, 1]` before write. That hid small negative excursions (the
 `~−10⁻³` ice-sed residual) from ParaView even though the simulation knew
 about them. The mismatch between BOUNDS output and ParaView visualizations

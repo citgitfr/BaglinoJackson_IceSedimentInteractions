@@ -433,7 +433,7 @@ PetscErrorCode InterfaceCFLMonitor(TS ts, PetscInt step, PetscReal t, Vec U,
  * step, undo that step and shrink dt here — where ts->vec_sol is writable
  * (it's read-locked during TSMonitor, so TSRollBack cannot be called there).
  *
- * Registered via TSSetPreStep() in permafrost2.c. The AppCtx pointer is
+ * Registered via TSSetPreStep() in src/<project>_main.c. The AppCtx pointer is
  * retrieved via TSGetApplicationContext, which is set in main() with
  * TSSetApplicationContext.
  * ========================================================================= */

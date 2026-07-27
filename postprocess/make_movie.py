@@ -20,7 +20,7 @@ project Python (it has cmocean; pvpython does not):
     python3 postprocess/make_cmocean_preset.py ice
 
 STREAMING (default): each frame's dense, true-NURBS .vts is generated on the
-fly (by shelling out to the igakit venv running plot_permafrost_highres.py),
+fly (by shelling out to the igakit venv running plot_fields_highres.py),
 rendered, and then DELETED -- so at most one dense file is on disk at a time.
 This avoids materializing the entire vtkOut_highres/ series, which at
 --n-per-elem 4 can be hundreds of GB for a long run. The generator interpreter
@@ -32,14 +32,14 @@ Streaming frames are the actual sol_*.dat snapshots (optionally down-sampled to
 --n-frames), not points evenly spaced in simulated time, and --interpolate is
 unavailable (temporal blending needs the whole series loaded at once).
 
---no-stream uses a PRE-BUILT permafrost_highres.pvd instead (all dense .vts
+--no-stream uses a PRE-BUILT pf_highres.pvd instead (all dense .vts
 generated up front) -- needed only for strict linear-time playback. Generate it
 first with the venv Python (not pvpython -- it needs igakit):
 
-    python3 postprocess/plot_permafrost_highres.py --dir <rundir>
+    python3 postprocess/plot_fields_highres.py --dir <rundir>
 
 find_pvd() (the --no-stream path) requires that file and refuses to silently
-fall back to the coarse control-point permafrost.pvd (the raw B-spline
+fall back to the coarse control-point pf.pvd (the raw B-spline
 control-point grid, not the actual field shape -- faceted/blocky).
 
 ------------------------------------------------------------------------
@@ -82,7 +82,7 @@ truly linear time -- that's a bigger script change, not implemented here.
 Resolution, cropping, and colorbars
 ------------------------------------------------------------------------
 Frames render at the underlying data's own point resolution by default
-(read straight from the reader -- whatever density plot_permafrost_highres.py
+(read straight from the reader -- whatever density plot_fields_highres.py
 sampled at, e.g. ~2432x488 for a 608x122-element mesh at n_per_elem=4), not
 some fixed/capped video size. Use --supersample for extra antialiasing or
 --resolution WxH to override outright.
@@ -176,28 +176,28 @@ def save_vector_colorbar(lut, label, out_path):
 
 
 def find_pvd(run_dir: str) -> str:
-    """Require the dense, true-NURBS-interpolated permafrost_highres.pvd
-    (written by plot_permafrost_highres.py) -- never silently fall back to
-    the coarse control-point permafrost.pvd. The coarse mesh is the raw
+    """Require the dense, true-NURBS-interpolated pf_highres.pvd
+    (written by plot_fields_highres.py) -- never silently fall back to
+    the coarse control-point pf.pvd. The coarse mesh is the raw
     B-spline control-point grid, not the actual field shape; rendering it
     directly looks faceted/blocky and is not the same data plot_
-    permafrost_highres.py's dense .vts files show. If a movie ever needs to
+    pf_highres.py's dense .vts files show. If a movie ever needs to
     render that coarse mesh on purpose, pass --pvd explicitly."""
-    highres_path = os.path.join(run_dir, "permafrost_highres.pvd")
+    highres_path = os.path.join(run_dir, "pf_highres.pvd")
     if os.path.isfile(highres_path):
         return highres_path
-    coarse_path = os.path.join(run_dir, "permafrost.pvd")
+    coarse_path = os.path.join(run_dir, "pf.pvd")
     if os.path.isfile(coarse_path):
         raise FileNotFoundError(
-            f"No permafrost_highres.pvd in {run_dir} (found only the coarse "
-            f"control-point permafrost.pvd). Generate the dense, true-NURBS "
+            f"No pf_highres.pvd in {run_dir} (found only the coarse "
+            f"control-point pf.pvd). Generate the dense, true-NURBS "
             f"interpolated version first, with this project's regular "
             f"Python (not pvpython):\n"
-            f"    python3 postprocess/plot_permafrost_highres.py --dir {run_dir}\n"
+            f"    python3 postprocess/plot_fields_highres.py --dir {run_dir}\n"
             f"then re-run make_movie.py. Pass --pvd {coarse_path} explicitly "
             f"if you really want the coarse mesh instead.")
     raise FileNotFoundError(
-        f"No permafrost_highres.pvd or permafrost.pvd found in {run_dir}")
+        f"No pf_highres.pvd or pf.pvd found in {run_dir}")
 
 
 def auto_vapor_range(air_volume, timestep_values, n_samples, lo_pct, hi_pct):
@@ -253,10 +253,10 @@ def sol_steps(run_dir):
 
 
 def gen_highres(run_dir, step, gen_python, n_per_elem):
-    """Generate ONE dense true-NURBS .vts for `step` via plot_permafrost_highres.py
+    """Generate ONE dense true-NURBS .vts for `step` via plot_fields_highres.py
     (run in the igakit venv). Returns the .vts path. Caller deletes it."""
     script = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                          "plot_permafrost_highres.py")
+                          "plot_fields_highres.py")
     out = os.path.join(run_dir, "vtkOut_highres", f"solV_{step:05d}.vts")
     r = subprocess.run(
         [gen_python, script, "--dir", run_dir, "--steps", str(step),
@@ -277,7 +277,7 @@ def run_stream(args):
     sol_*.dat snapshots (optionally down-sampled to --n-frames), NOT points
     evenly spaced in simulated time, and --interpolate is unavailable (temporal
     interpolation needs the whole series loaded at once). Use --no-stream with a
-    pre-built permafrost_highres.pvd if you need strict linear-time playback.
+    pre-built pf_highres.pvd if you need strict linear-time playback.
     """
     run_dir = args.dir
     gen_python = find_gen_python(args.gen_python)
@@ -371,7 +371,7 @@ def run_stream(args):
             print(f"  frame {i+1}/{n}  step {step}", flush=True)
 
     # tidy the (now-empty) high-res dir and the stale pvd the generator wrote
-    for junk in (os.path.join(run_dir, "permafrost_highres.pvd"),):
+    for junk in (os.path.join(run_dir, "pf_highres.pvd"),):
         if os.path.isfile(junk):
             os.remove(junk)
     try:
@@ -469,7 +469,7 @@ def main():
     p.add_argument("--dir", default=".", help="run directory (default: .)")
     p.add_argument("--pvd", default=None,
                    help="override path to the .pvd file (default: auto-detect "
-                        "permafrost_highres.pvd, falling back to permafrost.pvd)")
+                        "pf_highres.pvd, falling back to pf.pvd)")
     p.add_argument("--out", default=None,
                    help="output movie path (default: <dir>/movie.mp4)")
     p.add_argument("--n-frames", type=int, default=600,
@@ -502,7 +502,7 @@ def main():
                    help="number of timesteps sampled for auto vapor range (default: 40)")
     p.add_argument("--resolution", default=None,
                    help="WxH output resolution (default: native -- the reader's own "
-                        "point grid resolution, e.g. matching plot_permafrost_highres.py's "
+                        "point grid resolution, e.g. matching plot_fields_highres.py's "
                         "dense sampling 1:1)")
     p.add_argument("--supersample", type=float, default=1.0,
                    help="multiply the native resolution by this factor (default: 1.0)")
@@ -530,8 +530,8 @@ def main():
                    help="disable the sediment-region background texture "
                         "entirely (plain background instead)")
     p.add_argument("--no-stream", action="store_true",
-                   help="use a PRE-BUILT permafrost_highres.pvd (all dense .vts "
-                        "generated up front by plot_permafrost_highres.py -- can be "
+                   help="use a PRE-BUILT pf_highres.pvd (all dense .vts "
+                        "generated up front by plot_fields_highres.py -- can be "
                         "hundreds of GB). Default is streaming: generate each "
                         "frame's dense .vts on the fly, render it, delete it, so "
                         "at most one dense file exists at a time.")

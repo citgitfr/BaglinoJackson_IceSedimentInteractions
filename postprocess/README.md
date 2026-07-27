@@ -155,7 +155,7 @@ python analyze_interface.py --dir /path/to/2D/run --dim 2 --eps 9.3295e-7
 
 | Script | Purpose |
 |--------|---------|
-| `plotpermafrost.py` | Old minimal VTK converter (superseded by `scripts/plotpermafrost.py`) |
+| `plot_fields.py` | Old minimal VTK converter (superseded by `scripts/plot_fields.py`) |
 | `plotSSA.py`        | SSA time-series (hardcoded paths, use `plot_scalars.py` instead) |
 | `plotPorosity.py`   | SSA + porosity dual-axis (hardcoded paths) |
 | `plotTripleWell.py` | 3D surface plot of the triple-well free energy potential |

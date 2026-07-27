@@ -21,7 +21,7 @@ cad.ruled(bottom, top) produces perfectly VERTICAL v-isolines at every x
 The v-direction (2 control points from ruled()) is then knot-refined to
 get Ny elements.
 
-This is a standalone prototype: it does not modify permafrost2.c or any
+This is a standalone prototype: it does not modify src/<project>_main.c or any
 solver input files (beyond the already-committed -geom_file IGARead path).
 Run it and inspect the PNG/VTK before doing anything else.
 """

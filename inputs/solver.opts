@@ -1,5 +1,5 @@
 # =============================================================================
-# solver.opts — numerical defaults for the clean 2-phase permafrost model.
+# solver.opts — numerical defaults for the clean 2-phase phase-field model.
 #
 # Three-file opts architecture (loaded left-to-right, later overrides earlier):
 #   inputs/solver.opts          ← THIS FILE: numerical settings only
@@ -21,8 +21,8 @@
                                         # adaptive dt produces naturally log-spaced
                                         # snapshots (dense early when dt is small,
                                         # sparse later when dt is large).
--Permafrost_output 1                    # enable sol*.dat field output
--Permafrost_monitor 1                   # enable monitor table output
+-pf_output 1                    # enable sol*.dat field output
+-pf_monitor 1                   # enable monitor table output
 
 # ---------- Boundary conditions (Neumann everywhere unless overridden) --------
 -flag_BC_Tfix 0
@@ -30,7 +30,7 @@
 -flag_Tdep 0                            # temperature-independent material properties
 
 # ---------- Phase-field bounds (defensive backstop only) ----------------------
-# The real bound enforcement is now structural: permafrost2.c sets
+# The real bound enforcement is now structural: src/<project>_main.c sets
 # SNESVISetVariableBounds(0<=ice<=1) on the SNES (see -snes_type vinewtonssls
 # below), so the Newton DOF itself can't leave [0,1] -- and since the field at
 # any quadrature point is a convex combination of nearby DOFs, that also keeps

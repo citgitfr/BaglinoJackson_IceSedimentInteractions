@@ -32,7 +32,7 @@
 #       at 6.96e-7 -> eps = 3.479e-7   <-- the partner
 #
 # The mean was adopted 2026-07-14 on the argument that tau_sub compensates
-# with D*_ia and permafrost2.c:558 assembles that mean. That argument is
+# with D*_ia and src/<project>_main.c:558 assembles that mean. That argument is
 # about M&F's Eq. 9 parameter mapping, NOT about K&P's asymptotics: the
 # actual heat transport in assembly.c:169 uses an INTERPOLATED conductivity
 # (ThermalCond -> ice*k_i + air*k_a), so the physical two-sided problem

@@ -3,7 +3,7 @@
 select_movie_frames.py — pick the minimal set of sol_*.dat steps needed to
 build a make_movie.py movie, and highres-convert only those.
 
-Why: plot_permafrost_highres.py's dense (n_per_elem=4) VTS output is ~70MB
+Why: plot_fields_highres.py's dense (n_per_elem=4) VTS output is ~70MB
 PER TIMESTEP for a 608x122-element mesh. Converting every snapshot of a
 multi-thousand-step run would be hundreds of GB for a movie that only
 samples --n-frames frames in the end. This script computes the same
@@ -15,7 +15,7 @@ Run with the regular project Python (needs igakit, not pvpython):
 
     python3 postprocess/select_movie_frames.py --dir <rundir> --n-frames 600
 
-Then hand the resulting permafrost_highres.pvd to make_movie.py with the
+Then hand the resulting pf_highres.pvd to make_movie.py with the
 SAME --n-frames/--t-start/--t-end so the target times line up exactly:
 
     pvpython postprocess/make_movie.py --dir <rundir> --n-frames 600
@@ -46,20 +46,20 @@ def main():
     p.add_argument("--dir", default=".", help="run directory (default: .)")
     p.add_argument("--pvd", default=None,
                    help="source (low-res) pvd to read timesteps from "
-                        "(default: <dir>/permafrost.pvd)")
+                        "(default: <dir>/pf.pvd)")
     p.add_argument("--n-frames", type=int, default=600,
                    help="must match the --n-frames you'll pass to make_movie.py (default: 600)")
     p.add_argument("--t-start", type=float, default=None)
     p.add_argument("--t-end", type=float, default=None)
     p.add_argument("--n-per-elem", type=int, default=4,
-                   help="passed through to plot_permafrost_highres.py (default: 4)")
+                   help="passed through to plot_fields_highres.py (default: 4)")
     p.add_argument("--force", action="store_true",
                    help="reconvert even if the highres VTS already exists")
     p.add_argument("--dry-run", action="store_true",
                    help="just report how many steps/how much disk, don't convert")
     args = p.parse_args()
 
-    pvd_path = args.pvd or os.path.join(args.dir, "permafrost.pvd")
+    pvd_path = args.pvd or os.path.join(args.dir, "pf.pvd")
     pairs = parse_pvd(pvd_path, "vtkOut")
     if not pairs:
         sys.exit(f"No timesteps found in {pvd_path}")
@@ -93,7 +93,7 @@ def main():
 
     cmd = [
         sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                                      "plot_permafrost_highres.py"),
+                                      "plot_fields_highres.py"),
         "--dir", args.dir, "--n-per-elem", str(args.n_per_elem),
         "--steps", *[str(s) for s in steps],
     ]

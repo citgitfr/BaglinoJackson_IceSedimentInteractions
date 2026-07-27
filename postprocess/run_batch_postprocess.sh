@@ -15,7 +15,7 @@
 #   - postprocess/plot_mass.py             (always; produces mass.png +
 #                                            mass_plots/{total,ice,sediment,
 #                                            vapor,change_loglog}.png)
-#   - postprocess/plotpermafrost.py        (dim >= 2: VTK conversion)
+#   - postprocess/plot_fields.py        (dim >= 2: VTK conversion)
 #   - postprocess/plot1D_profiles.py       (dim == 1: phase-field profiles)
 #
 # It uses the `postprocess/` directory that submit_batch.sh staged at the
@@ -123,10 +123,10 @@ for run in "$BATCH_DIR"/*/; do
             fi
         fi
     else
-        if [[ -f "$POSTPROCESS/plotpermafrost.py" ]]; then
-            echo "  plotpermafrost.py (VTK) ..."
-            if ! "$PYTHON" "$POSTPROCESS/plotpermafrost.py" --dir "$run" 2>&1 | sed 's/^/    /'; then
-                echo "  ⚠ plotpermafrost.py failed"
+        if [[ -f "$POSTPROCESS/plot_fields.py" ]]; then
+            echo "  plot_fields.py (VTK) ..."
+            if ! "$PYTHON" "$POSTPROCESS/plot_fields.py" --dir "$run" 2>&1 | sed 's/^/    /'; then
+                echo "  ⚠ plot_fields.py failed"
                 failed_this=1
             fi
         fi
